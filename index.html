@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Departure Letter</title>
   <link rel="icon" href="images/logo.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Questrial&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,60 +14,61 @@
 
   <main>
     <section class="intro">
-      <h1>Send guests off beautifully.</h1>
-      <p>Fill in the three short steps below. The letter is created when you tap the button.</p>
+      <h1>Departure letter</h1>
     </section>
 
     <form class="panel form-panel" id="form" autocomplete="off">
 
-      <!-- Step 1 -->
+      <!-- Guest -->
       <fieldset class="group">
-        <legend><b>1</b> Guest and resort</legend>
+        <legend>Guest</legend>
         <div class="row">
           <label class="field">
-            <span>Guest salutation</span>
-            <input type="text" id="guest" placeholder="Ms. Julie" autocomplete="off">
+            <span>Name</span>
+            <input type="text" id="guest" placeholder="Name" autocomplete="off">
           </label>
           <label class="field">
             <span>Villa</span>
-            <input type="text" id="villa" placeholder="113" inputmode="numeric">
+            <input type="text" id="villa" placeholder="Villa" inputmode="numeric">
           </label>
         </div>
       </fieldset>
 
-      <!-- Step 2 -->
+      <!-- Schedule -->
       <fieldset class="group">
-        <legend><b>2</b> Departure schedule</legend>
-        <label class="field">
-          <span>Departure date</span>
-          <input type="date" id="date">
-        </label>
+        <legend>Schedule</legend>
+        <div class="row">
+          <label class="field">
+            <span>Date</span>
+            <input type="date" id="date">
+          </label>
+          <label class="field">
+            <span>Flight</span>
+            <input type="text" id="flight" placeholder="Flight">
+          </label>
+        </div>
         <div class="row three">
           <label class="field">
-            <span>Luggage pick-up</span>
+            <span>Luggage</span>
             <input type="time" id="luggage">
           </label>
           <label class="field">
-            <span>Villa check-out</span>
+            <span>Check-out</span>
             <input type="time" id="checkout">
           </label>
           <label class="field">
-            <span>Leaves resort</span>
+            <span>Departure</span>
             <input type="time" id="departure">
           </label>
         </div>
-        <label class="field">
-          <span>International flight</span>
-          <input type="text" id="flight" placeholder="QR 675">
-        </label>
       </fieldset>
 
-      <!-- Step 3 -->
+      <!-- Sign-off -->
       <fieldset class="group">
-        <legend><b>3</b> Signature and extras</legend>
+        <legend>Sign-off</legend>
         <label class="field">
           <span>Host name</span>
-          <input type="text" id="host" placeholder="Afrah">
+          <input type="text" id="host" placeholder="Host name">
         </label>
         <label class="check">
           <input type="checkbox" id="survey">

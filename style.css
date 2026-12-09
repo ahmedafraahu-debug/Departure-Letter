@@ -9,7 +9,7 @@
   --accent-dark: #033d72;
   --radius: 12px;
   --font-body: "Helvetica Neue", Arial, sans-serif;
-  --font-letter: "Questrial", sans-serif;
+  --font-letter: Calibri, Carlito, "Segoe UI", Arial, sans-serif;
 }
 
 * {
@@ -94,10 +94,11 @@ main {
 }
 
 .intro h1 {
-  margin: 0 0 8px;
-  font-size: 30px;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
   line-height: 1.1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
 
 .intro p {
@@ -112,7 +113,7 @@ main {
   }
 
   .intro h1 {
-    font-size: 38px;
+    font-size: 26px;
   }
 }
 
@@ -137,33 +138,21 @@ main {
   max-width: 260px;
 }
 
-/* Form steps */
+/* Form sections: quiet labels, no numbers */
 .group {
-  margin: 0 0 28px;
+  margin: 0 0 20px;
   padding: 0;
   border: none;
 }
 
 .group legend {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 16px;
+  margin-bottom: 10px;
   padding: 0;
-  font-size: 16px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
-.group legend b {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  font-size: 13px;
-  color: #fff;
-  background: var(--accent);
-  border-radius: 50%;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 .row.three {
@@ -213,14 +202,15 @@ main {
 
 .field {
   display: block;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 .field span {
   display: block;
-  margin-bottom: 6px;
-  font-size: 14px;
+  margin-bottom: 4px;
+  font-size: 13px;
   font-weight: 600;
+  color: var(--muted);
 }
 
 input[type="text"],
@@ -426,6 +416,16 @@ textarea:focus {
   body::after {
     display: none;
   }
+
+  /* Never let anything push a second page */
+  html,
+  body {
+    height: 296mm;
+    min-height: 0;
+    margin: 0;
+    overflow: hidden;
+    background: #fff;
+  }
   body {
     background: #fff;
   }
@@ -459,19 +459,19 @@ textarea:focus {
     border-radius: 0;
     box-shadow: none;
     overflow: hidden;
-    font-size: 11pt;
-    line-height: 1.5;
+    font-size: 10.5pt;
+    line-height: 1.4;
     break-inside: avoid;
   }
 
   .paper p {
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
 
   .paper .letter-logo {
-    width: 80px;
-    height: 80px;
-    margin-bottom: 14px;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 10px;
   }
 
   .paper .letter-title {
