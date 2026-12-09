@@ -213,23 +213,21 @@ ids.forEach((id) => {
   el[id].addEventListener("change", render);
 });
 
-document.getElementById("copy").addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(plainText());
-    toast("Letter copied.");
-  } catch (e) {
-    toast("Copy failed. Select the text and copy it manually.");
-  }
-});
+// Share link: the letter data is stored in the link itself
+document.getElementById("share").addEventListener("click", async () => {
+  const data = {};
+  ids.forEach((id) => {
+    data[id] = el[id].type === "checkbox" ? el[id].checked : el[id].value;
+  });
+  const encoded = encodeURIComponent(btoa(encodeURIComponent(JSON.stringify(data))));
+  const url = `${location.origin}${location.pathname}#letter=${encoded}`;
 
-document.getElementById("download").addEventListener("click", () => {
-  const blob = new Blob([plainText()], { type: "text/plain" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "departure-letter.txt";
-  a.click();
-  URL.revokeObjectURL(a.href);
-  toast("Download started.");
+  try {
+    await navigator.clipboard.writeText(url);
+    toast("Link copied. Send it to the guest.");
+  } catch (e) {
+    window.prompt("Copy this link:", url);
+  }
 });
 
 document.getElementById("print").addEventListener("click", () => window.print());
@@ -270,3 +268,14 @@ document.getElementById("quickPrint").addEventListener("click", () => {
 // ---------- Start ----------
 load();
 render();
+
+// Opened from a shared link: show the letter straight away
+if (location.hash.startsWith("#letter=")) {
+  try {
+    const raw = location.hash.slice("#letter=".length);
+    const data = JSON.parse(decodeURIComponent(atob(decodeURIComponent(raw))));
+    fill({ ...defaults(), ...data });
+    render();
+    showLetter(true);
+  } catch (e) {}
+}
