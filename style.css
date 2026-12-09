@@ -1,0 +1,492 @@
+/* ---------- Variables ---------- */
+:root {
+  --bg: #f2f5f8;
+  --surface: #fafcfd;
+  --ink: #14212e;
+  --muted: #5f6c7a;
+  --line: #d9e0e8;
+  --accent: #065ea6;
+  --accent-dark: #033d72;
+  --radius: 12px;
+  --font-body: "Helvetica Neue", Arial, sans-serif;
+  --font-letter: Georgia, "Times New Roman", serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+/* Blurred logo as page background */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -60px;
+  z-index: -1;
+  background: url("images/image-1-2.jpg") center / cover no-repeat;
+  filter: blur(48px) saturate(1.1);
+  opacity: 0.45;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgba(242, 245, 248, 0.55);
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 16px 0;
+}
+
+.logo {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  border-radius: 16px;
+}
+
+.brand {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.brand small {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* ---------- Layout ---------- */
+[hidden] {
+  display: none !important;
+}
+
+main {
+  display: grid;
+  gap: 24px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.intro {
+  text-align: center;
+}
+
+.intro h1 {
+  margin: 0 0 8px;
+  font-size: 30px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.intro p {
+  margin: 0 auto;
+  color: var(--muted);
+  max-width: 460px;
+}
+
+@media (min-width: 900px) {
+  main {
+    padding: 24px;
+  }
+
+  .intro h1 {
+    font-size: 38px;
+  }
+}
+
+.submit-row {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 -24px -24px;
+  padding: 14px 24px;
+  background: rgba(250, 252, 253, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 20px 20px;
+}
+
+.submit-row .primary {
+  flex: 1;
+  max-width: 260px;
+}
+
+/* Form steps */
+.group {
+  margin: 0 0 28px;
+  padding: 0;
+  border: none;
+}
+
+.group legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.group legend b {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  font-size: 13px;
+  color: #fff;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+.row.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 480px) {
+  .row.three {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .row.three .field:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.hint {
+  margin: -6px 0 12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Title banner image (no longer used) */
+.letter-title-img {
+  display: none;
+}
+
+/* Logo at the top of the letter */
+.letter-logo {
+  display: block;
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 24px;
+  object-fit: contain;
+}
+
+/* ---------- Form ---------- */
+.panel {
+  background: rgba(250, 252, 253, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(20, 33, 46, 0.08);
+  padding: 24px;
+}
+
+.field {
+  display: block;
+  margin-bottom: 16px;
+}
+
+.field span {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="time"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(6, 94, 166, 0.18);
+}
+
+.row {
+  display: grid;
+  gap: 0 12px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+}
+
+/* ---------- Buttons ---------- */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.btn {
+  min-height: 44px;
+  padding: 0 18px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.btn:hover {
+  background: #efebe3;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:focus-visible {
+  outline: 3px solid rgba(6, 94, 166, 0.4);
+  outline-offset: 2px;
+}
+
+.btn.primary {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn.primary:hover {
+  background: var(--accent-dark);
+}
+
+.btn.link {
+  border: none;
+  background: none;
+  color: var(--muted);
+  padding: 0 4px;
+}
+
+/* ---------- Letter preview ---------- */
+.paper {
+  --paper-x: 22px;
+  --paper-y: 28px;
+  min-height: 420px;
+  padding: var(--paper-y) var(--paper-x) 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 12px rgba(31, 36, 32, 0.06);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 600px) {
+  .paper {
+    --paper-x: 56px;
+    --paper-y: 48px;
+  }
+}
+
+/* Footer image, full width at the bottom of the letter */
+.letter-footer {
+  display: block;
+  width: calc(100% + 2 * var(--paper-x));
+  max-width: none;
+  height: auto;
+  margin: 40px calc(-1 * var(--paper-x)) 0;
+}
+
+.paper p {
+  margin: 0 0 16px;
+  white-space: pre-line;
+}
+
+.paper .letter-line {
+  margin-bottom: 4px;
+}
+
+.paper .is-bold {
+  font-weight: 700;
+}
+
+.paper .letter-title {
+  margin: 0 0 20px;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.paper .letter-sign {
+  margin-top: 24px;
+  margin-bottom: 0;
+}
+
+/* Arrangements list: label left, value right */
+.schedule {
+  margin: 0 0 18px;
+}
+
+.schedule-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 5px 0;
+}
+
+.schedule-row span {
+  min-width: 0;
+  font-weight: 700;
+}
+
+.schedule-row strong {
+  flex-shrink: 0;
+  font-weight: 700;
+  text-align: right;
+}
+
+.toast {
+  min-height: 22px;
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--accent-dark);
+}
+
+/* ---------- Print ---------- */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+@media print {
+  body::before,
+  body::after {
+    display: none;
+  }
+  body {
+    background: #fff;
+  }
+
+  .site-header,
+  .intro,
+  .form-panel,
+  .actions,
+  .toast {
+    display: none;
+  }
+
+  main {
+    display: block;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* One A4 sheet: text on top, footer image pinned to the bottom */
+  .paper {
+    --paper-x: 20mm;
+    --paper-y: 12mm;
+    display: flex;
+    flex-direction: column;
+    width: 210mm;
+    height: 296mm;
+    min-height: 0;
+    padding: var(--paper-y) var(--paper-x) 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: hidden;
+    font-size: 11pt;
+    line-height: 1.5;
+    break-inside: avoid;
+  }
+
+  .paper p {
+    margin-bottom: 10px;
+  }
+
+  .paper .letter-logo {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 14px;
+  }
+
+  .paper .letter-title {
+    margin-bottom: 12px;
+  }
+
+  .paper .schedule {
+    margin-bottom: 12px;
+  }
+
+  .paper .letter-sign {
+    margin-top: 14px;
+  }
+
+  .paper .letter-footer {
+    margin-top: auto;
+  }
+}

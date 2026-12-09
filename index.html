@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Departure Letter</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <img class="logo" src="images/image-1-2.jpg" alt="Hurawalhi Maldives logo">
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Send guests off beautifully.</h1>
+      <p>Fill in the three short steps below. The letter is created when you tap the button.</p>
+    </section>
+
+    <form class="panel form-panel" id="form" autocomplete="off">
+
+      <!-- Step 1 -->
+      <fieldset class="group">
+        <legend><b>1</b> Guest and resort</legend>
+        <div class="row">
+          <label class="field">
+            <span>Guest salutation</span>
+            <input type="text" id="guest" placeholder="Ms. Julie" autocomplete="off">
+          </label>
+          <label class="field">
+            <span>Villa</span>
+            <input type="text" id="villa" placeholder="113" inputmode="numeric">
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Step 2 -->
+      <fieldset class="group">
+        <legend><b>2</b> Departure schedule</legend>
+        <label class="field">
+          <span>Departure date</span>
+          <input type="date" id="date">
+        </label>
+        <div class="row three">
+          <label class="field">
+            <span>Luggage pick-up</span>
+            <input type="time" id="luggage">
+          </label>
+          <label class="field">
+            <span>Villa check-out</span>
+            <input type="time" id="checkout">
+          </label>
+          <label class="field">
+            <span>Leaves resort</span>
+            <input type="time" id="departure">
+          </label>
+        </div>
+        <label class="field">
+          <span>International flight</span>
+          <input type="text" id="flight" placeholder="QR 675">
+        </label>
+      </fieldset>
+
+      <!-- Step 3 -->
+      <fieldset class="group">
+        <legend><b>3</b> Signature and extras</legend>
+        <label class="field">
+          <span>Host name</span>
+          <input type="text" id="host" placeholder="Afrah">
+        </label>
+        <label class="check">
+          <input type="checkbox" id="survey">
+          Mention the feedback survey
+        </label>
+      </fieldset>
+
+      <!-- Sticky action bar -->
+      <div class="submit-row">
+        <button type="button" class="btn link" id="reset">Reset</button>
+        <button type="button" class="btn" id="quickPrint">Print</button>
+        <button type="submit" class="btn primary" id="generate">Create letter</button>
+      </div>
+    </form>
+
+    <section class="preview-wrap" id="preview" hidden>
+      <div class="actions">
+        <button type="button" class="btn" id="back">Back to edit</button>
+        <button type="button" class="btn primary" id="print">Print</button>
+        <button type="button" class="btn" id="copy">Copy letter</button>
+        <button type="button" class="btn" id="download">Download .txt</button>
+      </div>
+      <article class="paper" id="letter" aria-live="polite"></article>
+      <p class="toast" id="toast" role="status"></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
