@@ -220,14 +220,40 @@ document.getElementById("share").addEventListener("click", async () => {
     data[id] = el[id].type === "checkbox" ? el[id].checked : el[id].value;
   });
   const encoded = encodeURIComponent(btoa(encodeURIComponent(JSON.stringify(data))));
-  const url = `${location.origin}${location.pathname}#letter=${encoded}`;
+  // Base URL without any old hash (works even when origin is "null")
+  const base = location.href.split("#")[0];
+  const url = `${base}#letter=${encoded}`;
 
+  // Always show the link so it can be copied by hand
+  shareUrlEl.value = url;
+  shareBoxEl.hidden = false;
+  await copyText(url);
+});
+
+const shareBoxEl = document.getElementById("shareBox");
+const shareUrlEl = document.getElementById("shareUrl");
+
+// Copy with the clipboard API, fall back to selecting the text
+async function copyText(text) {
   try {
-    await navigator.clipboard.writeText(url);
+    await navigator.clipboard.writeText(text);
     toast("Link copied. Send it to the guest.");
-  } catch (e) {
-    window.prompt("Copy this link:", url);
-  }
+    return;
+  } catch (e) {}
+  try {
+    shareUrlEl.focus();
+    shareUrlEl.select();
+    shareUrlEl.setSelectionRange(0, text.length);
+    if (document.execCommand("copy")) {
+      toast("Link copied. Send it to the guest.");
+      return;
+    }
+  } catch (e) {}
+  toast("Link created. Select it and copy.");
+}
+
+document.getElementById("copyLink").addEventListener("click", () => {
+  copyText(shareUrlEl.value);
 });
 
 document.getElementById("print").addEventListener("click", () => window.print());
