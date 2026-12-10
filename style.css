@@ -185,16 +185,38 @@ main {
 }
 
 .row.three {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-@media (max-width: 480px) {
+@media (max-width: 560px) {
   .row.three {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .row.three .field:last-child {
     grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 420px) {
+  .panel {
+    padding: 18px;
+  }
+
+  .submit-row {
+    flex-wrap: wrap;
+    margin: 0 -18px -18px;
+    padding: 12px 18px;
+  }
+
+  .submit-row .primary {
+    flex: 1 1 100%;
+    max-width: none;
+    order: -1;
+  }
+
+  .submit-row .btn:not(.primary) {
+    flex: 1;
   }
 }
 
@@ -276,7 +298,20 @@ textarea:focus {
 .row {
   display: grid;
   gap: 0 12px;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Let fields shrink so date/time inputs never push into their neighbour */
+.row .field {
+  min-width: 0;
+}
+
+input[type="date"],
+input[type="time"] {
+  min-width: 0;
+  max-width: 100%;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .check {
