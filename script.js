@@ -374,16 +374,42 @@ document.getElementById("download").addEventListener("click", async () => {
   const name = `departure-letter-villa-${villa}.png`;
 
   try {
-    const url = canvas.toDataURL("image/png");
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+    if (!blob) throw new Error("no blob");
+
+    // Phones: open the share sheet so the image can be saved
+    const file = new File([blob], name, { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], title: "Departure letter" });
+        toast("Image ready.");
+        return;
+      } catch (e) {
+        if (e.name === "AbortError") return;
+      }
+    }
+
+    // Desktop: normal file download
+    const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
     a.download = name;
+    a.rel = "noopener";
     document.body.appendChild(a);
     a.click();
     a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
     toast("Image downloaded.");
   } catch (e) {
-    toast("Could not create the image.");
+    // Last resort: show the image in a new tab to save it by hand
+    try {
+      const w = window.open("", "_blank");
+      if (!w) throw e;
+      w.document.write(`<img src="${canvas.toDataURL("image/png")}" style="max-width:100%">`);
+      toast("Image opened in a new tab.");
+    } catch (err) {
+      toast("Could not create the image.");
+    }
   }
 });
 
