@@ -258,6 +258,135 @@ document.getElementById("copyLink").addEventListener("click", () => {
 
 document.getElementById("print").addEventListener("click", () => window.print());
 
+// ---------- Download as image ----------
+function loadImage(src) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
+// Split text into lines that fit the width
+function wrapText(ctx, text, maxWidth) {
+  const words = text.split(" ");
+  const lines = [];
+  let line = "";
+  words.forEach((word) => {
+    const test = line ? `${line} ${word}` : word;
+    if (ctx.measureText(test).width > maxWidth && line) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = test;
+    }
+  });
+  if (line) lines.push(line);
+  return lines;
+}
+
+// Draws the whole letter; returns its height (dry run = measure only)
+function paintLetter(ctx, W, logo, footer, dry) {
+  const PAD = 110;
+  const CW = W - PAD * 2;
+  const FONT = '"Calibri", "Carlito", "Segoe UI", Arial, sans-serif';
+  const SIZE = 28;
+  const LH = 42;
+  const GAP = 26;
+  let y = 90;
+
+  ctx.textBaseline = "alphabetic";
+  ctx.fillStyle = "#14212e";
+
+  // Letterhead logo
+  if (logo) {
+    const s = 220;
+    if (!dry) ctx.drawImage(logo, (W - s) / 2, y, s, s);
+    y += s + 50;
+  }
+
+  buildBlocks().forEach((b) => {
+    if (b.type === "title") {
+      ctx.font = `700 36px ${FONT}`;
+      ctx.textAlign = "center";
+      if (!dry) ctx.fillText(b.text, W / 2, y + 30);
+      ctx.textAlign = "left";
+      y += 36 + GAP + 10;
+    } else if (b.type === "table") {
+      ctx.textAlign = "left";
+      const valueX = PAD + 640;
+      b.rows.forEach(([label, value]) => {
+        ctx.font = `400 ${SIZE}px ${FONT}`;
+        const labelLines = wrapText(ctx, label, 590);
+        if (!dry) {
+          labelLines.forEach((l, i) => ctx.fillText(l, PAD, y + 30 + i * LH));
+          ctx.font = `700 ${SIZE}px ${FONT}`;
+          ctx.fillText(value, valueX, y + 30);
+        }
+        y += labelLines.length * LH + 8;
+      });
+      y += GAP - 8;
+    } else if (b.type === "sign") {
+      b.lines.forEach((line, i) => {
+        ctx.font = `${i === 1 ? 700 : 400} ${SIZE}px ${FONT}`;
+        if (!dry) ctx.fillText(line, PAD, y + 30);
+        y += LH;
+      });
+      y += GAP;
+    } else {
+      ctx.font = `${b.bold ? 700 : 400} ${SIZE}px ${FONT}`;
+      wrapText(ctx, b.text, CW).forEach((l) => {
+        if (!dry) ctx.fillText(l, PAD, y + 30);
+        y += LH;
+      });
+      y += b.type === "line" ? 8 : GAP;
+    }
+  });
+
+  // Footer image
+  if (footer) {
+    y += 20;
+    const h = (footer.height / footer.width) * CW;
+    if (!dry) ctx.drawImage(footer, PAD, y, CW, h);
+    y += h;
+  }
+
+  return y + 90;
+}
+
+document.getElementById("download").addEventListener("click", async () => {
+  const W = 1240;
+  const [logo, footer] = await Promise.all([
+    loadImage("images/image-1-2.jpg"),
+    loadImage("images/Image-1-3.jpeg"),
+  ]);
+
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+  canvas.width = W;
+  canvas.height = paintLetter(ctx, W, logo, footer, true);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  paintLetter(ctx, W, logo, footer, false);
+
+  const villa = el.villa.value.trim().replace(/[^\w-]+/g, "") || "guest";
+  const name = `departure-letter-villa-${villa}.png`;
+
+  try {
+    const url = canvas.toDataURL("image/png");
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    toast("Image downloaded.");
+  } catch (e) {
+    toast("Could not create the image.");
+  }
+});
+
 document.getElementById("reset").addEventListener("click", () => {
   localStorage.removeItem(STORAGE_KEY);
   fill(defaults());
