@@ -282,6 +282,13 @@ textarea {
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 
+/* Placeholders at 30% opacity */
+input::placeholder,
+textarea::placeholder {
+  color: var(--ink);
+  opacity: 0.3;
+}
+
 textarea {
   resize: vertical;
   min-height: 80px;
